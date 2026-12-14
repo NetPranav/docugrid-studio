@@ -1,0 +1,15 @@
+backend/.venv/
+backend/.venv-win/
+backend/.runtime/
+backend/bin/
+dist/
+build/
+windows-release/
+frontend/node_modules/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+.DS_Store
+/*.jpeg
+/*.jpg
+/*.png
