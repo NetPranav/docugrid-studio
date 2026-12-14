@@ -72,6 +72,7 @@ jobs:
           retention-days: 30
 
       - name: Publish Windows Release
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
