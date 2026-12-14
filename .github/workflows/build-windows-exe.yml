@@ -5,6 +5,9 @@ on:
   push:
     branches: [main, master]
 
+permissions:
+  contents: write
+
 jobs:
   build-windows:
     runs-on: windows-latest
@@ -67,3 +70,13 @@ jobs:
           name: DocuGridStudio-Windows-Offline
           path: dist/DocuGridStudio-Windows-Offline.zip
           retention-days: 30
+
+      - name: Publish Windows Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release upload v1.0.0 dist/DocuGridStudio-Windows-Offline.zip --clobber
+          else
+            gh release create v1.0.0 dist/DocuGridStudio-Windows-Offline.zip --title "DocuGrid Studio v1.0.0 — Offline Windows Desktop App" --notes "100% offline Windows 10/11 application. Extract DocuGridStudio-Windows-Offline.zip and run DocuGridStudio\\DocuGridStudio.exe."
+          fi
